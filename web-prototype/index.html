@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartPark PK - Urban Parking Platform</title>
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+  <!-- Premium Main Header -->
+  <header class="main-header">
+    <div class="brand">
+      <span class="material-icons-round brand-logo">directions_car</span>
+      <div class="brand-info">
+        <h1>SmartPark PK</h1>
+        <span>V 2.4.0 • Precision Urbanist UI</span>
+      </div>
+    </div>
+    <div class="header-meta">
+      <div class="indicator"></div>
+      <span>System Live • 14 Nodes Online</span>
+    </div>
+  </header>
+
+  <!-- Interactive Dashboard -->
+  <main class="app-container">
+
+    <!-- Left Panel: IoT & Admin Simulator Controls -->
+    <section class="panel">
+      <h2 class="panel-title">
+        <span class="material-icons-round">tune</span>
+        Simulator Panel
+      </h2>
+
+      <!-- Simulator Controls -->
+      <div class="sim-group">
+        <span class="sim-group-title">IoT & Hardware Actions</span>
+        <button class="sim-btn" onclick="simulateGateTrigger()">
+          <span class="material-icons-round">toll</span>
+          Trigger Barrier Entry
+        </button>
+        <button class="sim-btn" onclick="simulateTimeExpiryAlert()">
+          <span class="material-icons-round">report_problem</span>
+          Push Expiry Alert (10m)
+        </button>
+      </div>
+
+      <div class="sim-group">
+        <span class="sim-group-title">User Account Actions</span>
+        <button class="sim-btn" onclick="simulateAddFunds()">
+          <span class="material-icons-round">account_balance_wallet</span>
+          Add PKR 500 to Wallet
+        </button>
+        <button class="sim-btn" onclick="toggleVIPStatus()">
+          <span class="material-icons-round">stars</span>
+          Toggle VIP Platinum Status
+        </button>
+      </div>
+
+      <!-- Quick Screen Jumps -->
+      <div class="sim-group" style="flex: 1; display: flex; flex-direction: column;">
+        <span class="sim-group-title">Quick Screen Jump</span>
+        <div class="screen-selector-grid" id="screenJumps">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Center Panel: The Phone Shell Emulator -->
+    <section class="phone-column">
+      <div class="phone-shell">
+        <div class="phone-screen">
+          
+          <!-- Dynamic Island Notifications -->
+          <div class="dynamic-island" id="dynamicIsland">
+            <div class="dynamic-island-content" id="islandContent">
+              <span class="material-icons-round" style="color: var(--primary);">notifications_active</span>
+              <span style="font-weight: 500; font-size: 0.7rem; flex: 1; margin-left: 0.5rem;" id="islandText">Notification</span>
+              <button onclick="dismissIslandNotification()" style="background:transparent; border:none; color:#fff; cursor:pointer;">✕</button>
+            </div>
+          </div>
+
+          <!-- Status Bar -->
+          <div class="phone-status-bar">
+            <span id="phoneTime">17:04</span>
+            <div style="display:flex; align-items:center; gap:0.25rem;">
+              <span class="material-icons-round" style="font-size:0.95rem;">wifi</span>
+              <span class="material-icons-round" style="font-size:0.95rem;">battery_full</span>
+            </div>
+          </div>
+
+          <!-- The Viewport App Screen Area -->
+          <div class="app-viewport" id="appViewport">
+            
+            <!-- 1. Splash Screen -->
+            <div class="screen active" id="scr_splash">
+              <div class="splash-container">
+                <div class="splash-logo-container">
+                  <span class="material-icons-round">local_parking</span>
+                </div>
+                <div class="text-center">
+                  <h2 class="splash-title">SmartPark PK</h2>
+                  <p class="splash-subtitle">Smart Parking, Made Simple</p>
+                </div>
+                <span class="splash-version">Precision Urbanist UI • v2.4.0</span>
+              </div>
+            </div>
+
+            <!-- 2. Onboarding 1 - Find -->
+            <div class="screen" id="scr_onboard1">
+              <div class="onboard-container">
+                <div class="onboard-header">
+                  <button class="skip-btn" onclick="navigateTo('login')">Skip</button>
+                </div>
+                <div class="onboard-img-container">
+                  <div class="onboard-circle"></div>
+                  <span class="material-icons-round onboard-icon">map</span>
+                </div>
+                <div class="onboard-content">
+                  <h3 class="onboard-title">Find Nearby Parking</h3>
+                  <p class="onboard-desc">Find parking easily in malls, hospitals, offices, universities, and busy city areas across Pakistan.</p>
+                </div>
+                <div class="onboard-footer">
+                  <div class="onboard-dots">
+                    <span class="onboard-dot active"></span>
+                    <span class="onboard-dot"></span>
+                    <span class="onboard-dot"></span>
+                  </div>
+                  <button class="onboard-next-btn" onclick="navigateTo('onboard2')">
+                    <span class="material-icons-round">arrow_forward</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 3. Onboarding 2 - Reserve -->
+            <div class="screen" id="scr_onboard2">
+              <div class="onboard-container">
+                <div class="onboard-header">
+                  <button class="skip-btn" onclick="navigateTo('login')">Skip</button>
+                </div>
+                <div class="onboard-img-container">
+                  <div class="onboard-circle"></div>
+                  <span class="material-icons-round onboard-icon">event_seat</span>
+                </div>
+                <div class="onboard-content">
+                  <h3 class="onboard-title">Reserve Your Slot</h3>
+                  <p class="onboard-desc">No more circling around. Book your preferred parking slot for minutes, hours, or a full day in advance.</p>
+                </div>
+                <div class="onboard-footer">
+                  <div class="onboard-dots">
+                    <span class="onboard-dot"></span>
+                    <span class="onboard-dot active"></span>
+                    <span class="onboard-dot"></span>
+                  </div>
+                  <button class="onboard-next-btn" onclick="navigateTo('onboard3')">
+                    <span class="material-icons-round">arrow_forward</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 4. Onboarding 3 - Pay -->
+            <div class="screen" id="scr_onboard3">
+              <div class="onboard-container">
+                <div class="onboard-header">
+                  <button class="skip-btn" onclick="navigateTo('login')">Skip</button>
+                </div>
+                <div class="onboard-img-container">
+                  <div class="onboard-circle"></div>
+                  <span class="material-icons-round onboard-icon">payments</span>
+                </div>
+                <div class="onboard-content">
+                  <h3 class="onboard-title">Instant Payment</h3>
+                  <p class="onboard-desc">Pay seamlessly using JazzCash, Easypaisa, Raast, or State Bank QR directly inside the app.</p>
+                </div>
+                <div class="onboard-footer">
+                  <div class="onboard-dots">
+                    <span class="onboard-dot"></span>
+                    <span class="onboard-dot"></span>
+                    <span class="onboard-dot active"></span>
+                  </div>
+                  <button class="onboard-next-btn" onclick="navigateTo('login')">
+                    <span class="material-icons-round">done</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 5. Phone Login -->
+            <div class="screen" id="scr_login">
+              <div class="screen-scroll-container">
+                <div class="text-center" style="margin-top:2rem; margin-bottom:1rem;">
+                  <span class="material-icons-round text-primary" style="font-size:3rem;">local_parking</span>
+                  <h3 class="onboard-title" style="margin-top:1rem;">Welcome to SmartPark</h3>
+                  <p class="text-sm text-muted">Enter your phone number to continue</p>
+                </div>
+                
+                <div class="app-input-group">
+                  <span class="app-input-label">Phone Number</span>
+                  <div class="app-input-wrapper">
+                    <span style="font-weight:600; font-size:0.9rem; margin-right:0.5rem; color:var(--text-sub);">+92</span>
+                    <input type="tel" class="app-input" id="loginPhone" placeholder="300 1234567" value="300 1234567">
+                  </div>
+                </div>
+
+                <button class="btn-primary" onclick="handleLoginSubmit()">Continue</button>
+                
+                <div class="text-center text-xs text-muted" style="margin:1rem 0;">OR</div>
+
+                <button class="btn-secondary" onclick="simulateGoogleLogin()">
+                  <span class="material-icons-round" style="font-size:1.1rem; color:#db4437;">g_mobiledata</span>
+                  Continue with Google
+                </button>
+                
+                <button class="btn-secondary" onclick="navigateTo('location_permission')" style="margin-top:0.5rem;">
+                  Continue as Guest
+                </button>
+
+                <p class="text-xs text-muted text-center" style="margin-top:2rem; line-height:1.4;">
+                  By continuing, you agree to our Terms of Service and Privacy Policy
+                </p>
+              </div>
+            </div>
+
+            <!-- 6. OTP Verification -->
+            <div class="screen" id="scr_otp">
+              <div class="app-header">
+                <button class="app-header-btn" onclick="navigateTo('login')">
+                  <span class="material-icons-round">arrow_back</span>
+                </button>
+                <span class="app-header-title">OTP Verification</span>
+                <div style="width:32px;"></div>
+              </div>
+              <div class="screen-scroll-container">
+                <div class="text-center" style="margin:1rem 0;">
+                  <span class="material-icons-round text-primary" style="font-size:2.5rem;">lock</span>
+                  <p class="text-sm text-muted" style="margin-top:0.75rem;">We've sent a 4-digit OTP code to +92 300 1234567</p>
+                </div>
+
+                <div class="app-input-group">
+                  <span class="app-input-label">Verification Code</span>
+                  <div class="app-input-wrapper" style="justify-content:center; gap:1rem;">
+                    <input type="text" maxlength="4" class="app-input text-center" id="otpCode" value="4821" style="font-size:1.5rem; font-weight:700; letter-spacing:0.5rem;">
+                  </div>
+                </div>
+
+                <button class="btn-primary" onclick="handleOtpSubmit()">Verify & Continue</button>
+
+                <div class="text-center">
+                  <button class="skip-btn" onclick="alert('OTP Resent!')">Resend Code in 30s</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 7. Location Permission -->
+            <div class="screen" id="scr_location_permission">
+              <div class="screen-scroll-container" style="justify-content:center; text-align:center;">
+                <span class="material-icons-round text-primary" style="font-size:5rem; margin-bottom:1.5rem; filter: drop-shadow(0 4px 10px var(--primary-glow));">my_location</span>
+                <h3 class="onboard-title">Enable Precise Location</h3>
+                <p class="onboard-desc" style="margin-bottom:2rem;">SmartPark needs your precise location to show nearby available slots and enable seamless navigation.</p>
+                
+                <button class="btn-primary" onclick="navigateTo('vehicle_type')">Allow Location Access</button>
+                <button class="btn-secondary" onclick="navigateTo('vehicle_type')" style="margin-top:0.75rem;">No, Select Location Manually</button>
+              </div>
+            </div>
+
+            <!-- 8. Vehicle Type Selection -->
+            <div class="screen" id="scr_vehicle_type">
+              <div class="app-header">
+                <button class="app-header-btn" onclick="navigateTo('location_permission')">
+                  <span class="material-icons-round">arrow_back</span>
+                </button>
+                <span class="app-header-title">Select Vehicle Type</span>
+                <div style="width:32px;"></div>
+              </div>
+              <div class="screen-scroll-container">
+                <p class="text-sm text-muted">Choose your vehicle type to find the best-suited parking spot in the city.</p>
+                
+                <div class="zone-list" style="margin-top:0.5rem;">
+                  <div class="zone-card selected" onclick="selectVehicleType('car', this)">
+                    <div class="zone-info">
+                      <span class="zone-name flex-between" style="width:100%;">
+                        Car
+                        <span class="material-icons-round text-primary">directions_car</span>
+                      </span>
+                      <span class="zone-desc">Standard size civilian sedan/SUV slots</span>
+                    </div>
+                  </div>
+                  <div class="zone-card" onclick="selectVehicleType('bike', this)">
+                    <div class="zone-info">
+                      <span class="zone-name flex-between" style="width:100%;">
+                        Bike
+                        <span class="material-icons-round text-primary">two_wheeler</span>
+                      </span>
+                      <span class="zone-desc">Two-wheeler parking spaces</span>
+                    </div>
+                  </div>
+                  <div class="zone-card" onclick="selectVehicleType('ev', this)">
+                    <div class="zone-info">
+                      <span class="zone-name flex-between" style="width:100%;">
+                        EV Charging Station
+                        <span class="material-icons-round text-green">electric_car</span>
+                      </span>
+                      <span class="zone-desc">Equipped with 22kW/50kW charging ports</span>
+                    </div>
+                  </div>
+                  <div class="zone-card" onclick="selectVehicleType('vip', this)">
+                    <div class="zone-info">
+                      <span class="zone-name flex-between" style="width:100%;">
+                        VIP Platinum
+                        <span class="material-icons-round text-orange">stars</span>
+                      </span>
+                      <span class="zone-desc">Premium proximity slots with RFID gates</span>
+                    </div>
+                  </div>
+                </div>
+
+                <button class="btn-primary" onclick="navigateTo('home_map')" style="margin-top:1rem;">Confirm Vehicle Selection</button>
+              </div>
+            </div>
+
+            <!-- 9. Home Map Screen -->
+            <div class="screen" id="scr_home_map">
+              <div class="map-bg">
+                <div class="map-grid-overlay"></div>
+                <!-- Pins -->
+                <div class="map-pin" style="top: 140px; left: 60px;" onclick="selectParkingPin('Emporium Mall')">
+                  <div class="map-pin-badge">Emporium Mall <span class="text-primary">(15 spots)</span></div>
+                  <div class="map-pin-pulse"></div>
+                </div>
+                <div class="map-pin" style="top: 240px; left: 190px;" onclick="selectParkingPin('Centaurus Mall')">
+                  <div class="map-pin-badge ai-rec">Centaurus Mall <span class="text-green">(24 spots)</span></div>
+                  <div class="map-pin-pulse"></div>
+                </div>
+                <div class="map-pin" style="top: 360px; left: 110px;" onclick="selectParkingPin('Dolmen Mall Clifton')">
+                  <div class="map-pin-badge">Dolmen Mall <span class="text-primary">(8 spots)</span></div>
+                  <div class="map-pin-pulse"></div>
+                </div>
+              </div>
+
+              <!-- Top Bar overlay -->
+              <div style="position:absolute; top:10px; left:1rem; right:1rem; z-index:10; display:flex; gap:0.5rem;">
+                <div class="app-input-wrapper" style="flex:1; background:rgba(7, 18, 32, 0.9); backdrop-filter:blur(8px); border-radius:99px; height:44px;">
+                  <span class="material-icons-round app-input-icon">search</span>
+                  <input type="text" class="app-input" placeholder="Search destination..." onfocus="navigateTo('search_dest')">
+                </div>
+                <button class="app-header-btn" style="background:rgba(7, 18, 32, 0.9); backdrop-filter:blur(8px); width:44px; height:44px; border-radius:50%; border:1px solid var(--border-glass);" onclick="navigateTo('profile')">
+                  <span class="material-icons-round">person</span>
+                </button>
+              </div>
+
+              <!-- Bottom Overlay Card -->
+              <div class="map-overlay-content">
+                <div class="app-card" style="background:rgba(7, 18, 32, 0.92); backdrop-filter:blur(10px); display:flex; flex-direction:column; gap:0.75rem; border-color:rgba(255,255,255,0.12);">
+                  <div class="flex-between">
+                    <div>
+                      <h4 class="font-bold text-sm">Centaurus Mall P1</h4>
+                      <p class="text-xs text-muted">Jinnah Avenue, F-8, Islamabad</p>
+                    </div>
+                    <span class="text-green font-bold text-sm">★ 4.8</span>
+                  </div>
+                  <div class="flex-between text-xs" style="background:rgba(255,255,255,0.03); padding:0.5rem 0.75rem; border-radius:0.5rem;">
+                    <span>Occupancy Status:</span>
+                    <span class="text-green font-bold">24 spots available</span>
+                  </div>
+                  <button class="btn-primary" onclick="navigateTo('parking_detail')" style="padding:0.65rem 1rem; font-size:0.8rem;">Book Slot Now</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 10. Search Destination -->
+            <div class="screen" id="scr_search_dest">
+              <div class="app-header">
+                <button class="app-header-btn" onclick="navigateTo('home_map')">
+                  <span class="material-icons-round">arrow_back</span>
+                </button>
+                <span class="app-header-title">Search Destination</span>
+                <div style="width:32px;"></div>
+              </div>
+              <div class="screen-scroll-container">
+                <div class="app-input-wrapper">
+                  <span class="material-icons-round app-input-icon">search</span>
+                  <input type="text" class="app-input" placeholder="Where would you like to park?" id="destSearchVal" onkeyup="handleDestSearch(event)">
+                </div>
+
+                <div class="sim-group">
+                  <span class="sim-group-title">Popular Categories</span>
+                  <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+                    <span class="header-meta" style="cursor:pointer;" onclick="selectCategory('Shopping')">👜 Malls</span>
+                    <span class="header-meta" style="cursor:pointer;" onclick="selectCategory('Medical')">🏥 Hospitals</span>
+                    <span class="header-meta" style="cursor:pointer;" onclick="selectCategory('Dining')">🍔 Food Streets</span>
+                    <span class="header-meta" style="cursor:pointer;" onclick="selectCategory('Business')">💼 Offices</span>
+                  </div>
+                </div>
+
+                <div class="sim-group">
+                  <span class="sim-group-title">Recent Searches</span>
+                  <div class="zone-list">
+                    <div class="zone-card" style="padding:0.75rem; cursor:pointer;" onclick="selectRecentSearch('Centaurus Mall P1')">
+                      <div class="flex-between" style="width:100%;">
+                        <div style="display:flex; align-items:center; gap:0.5rem;">
+                          <span class="material-icons-round text-muted" style="font-size:1.1rem;">history</span>
+                          <span class="text-sm">Centaurus Mall P1, Islamabad</span>
+                        </div>
+                        <span class="material-icons-round text-muted" style="font-size:1rem;">north_west</span>
+                      </div>
+                    </div>
+                    <div class="zone-card" style="padding:0.75rem; cursor:pointer;" onclick="selectRecentSearch('Emporium Mall, Lahore')">
+                      <div class="flex-between" style="width:100%;">
+                        <div style="display:flex; align-items:center; gap:0.5rem;">
+                          <span class="material-icons-round text-muted" style="font-size:1.1rem;">history</span>
+                          <span class="text-sm">Emporium Mall, Lahore</span>
+                        </div>
+                        <span class="material-icons-round text-muted" style="font-size:1rem;">north_west</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 11. Parking Listings & Filters -->
+            <div class="screen" id="scr_parking_listing">
+              <div class="app-header">
+                <button class="app-header-btn" onclick="navigateTo('home_map')">
+                  <span class="material-icons-round">arrow_back</span>
+                </button>
+                <span class="app-header-title">Parking Listings</span>
+                <button class="app-header-btn" onclick="alert('Reset Filters')">
+                  <span class="material-icons-round">filter_list</span>
+                </button>
+              </div>
+              <div class="screen-scroll-container">
+                <div style="display:flex; gap:0.5rem; overflow-x:auto; padding-bottom:0.25rem;">
+                  <span class="header-meta font-bold text-xs" style="background:var(--primary-light); border-color:var(--primary); color:var(--primary);">Nearest</span>
+                  <span class="header-meta text-xs" style="cursor:pointer;" onclick="sortListings('cheapest')">Cheapest</span>
+                  <span class="header-meta text-xs" style="cursor:pointer;" onclick="sortListings('rated')">★ 4.5+</span>
+                  <span class="header-meta text-xs" style="cursor:pointer;" onclick="sortListings('ev')">⚡ EV Ready</span>
+                </div>
+
+                <div class="zone-list" id="listingsContainer">
+                  <!-- Generated dynamically -->
+                </div>
+              </div>
+            </div>
+
+            <!-- 12. Parking Lot Detail -->
+            <div class="screen" id="scr_parking_detail">
+              <div class="app-header">
+                <button class="app-header-btn" onclick="navigateTo('home_map')">
+                  <span class="material-icons-round">arrow_back</span>
+                </button>
+                <span class="app-header-title">Parking Details</span>
+                <button class="app-header-btn" onclick="alert('Navigate link clicked')">
+                  <span class="material-icons-round">navigation</span>
+                </button>
+              </div>
+              <div class="screen-scroll-container">
+                <div class="app-card" style="padding:0; overflow:hidden; border-radius:1rem; height:120px; background-color:#1e293b; position:relative;">
+                  <div class="map-bg" style="height:100%;"><div class="map-grid-overlay"></div></div>
+                  <div class="map-pin" style="top:50px; left:160px;">
+                    <div class="map-pin-badge">Centaurus P1</div>
+                    <div class="map-pin-pulse"></div>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="flex-between">
+                    <h3 class="font-bold" style="font-size:1.2rem;">Centaurus Mall P1</h3>
+                    <span class="text-orange font-bold text-sm">★ 4.8</span>
+                  </div>
+                  <p class="text-xs text-muted" style="margin-top:0.25rem;">Jinnah Avenue, F-8, Islamabad</p>
+                </div>
+
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.5rem;">
+                  <div class="stat-card">
+                    <span class="stat-label">Opening Hours</span>
+                    <span class="stat-val" style="font-size:0.85rem;">Open 24/7</span>
+                  </div>
+                  <div class="stat-card">
+                    <span class="stat-label">Civilian Slots</span>
+                    <span class="stat-val text-green" style="font-size:0.85rem;">24 Spots Free</span>
+                  </div>
+                </div>
+
+                <div class="sim-group">
+                  <span class="sim-group-title">Features</span>
+                  <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+                    <span class="header-meta text-xs">⚡ EV Charger</span>
+                    <span class="header-meta text-xs">♿ Disabled Slots</span>
+                    <span class="header-meta text-xs">🛡️ 24/7 Security</span>
+                  </div>
+                </div>
+
+                <div style="display:flex; gap:0.5rem; margin-top:auto; padding-top:1rem;">
+                  <button class="btn-secondary" onclick="alert('Calling Control Office: 051-111-232-442')" style="flex:1;">
+                    <span class="material-icons-round">phone</span>
+                    Call
+                  </button>
+                  <button class="btn-primary" onclick="navigateTo('booking_duration')" style="flex:2;">
+                    Book Slot Now
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 13. Booking Duration Picker -->
+            <div class="screen" id="scr_booking_duration">
+              <div class="app-header">
+                <button class="app-header-btn" onclick="navigateTo('parking_detail')">
+                  <span class="material-icons-round">arrow_back</span>
+                </button>
+                <span class="app-header-title">Booking Duration</span>
+                <div style="width:32px;"></div>
+              </div>
+              <div class="screen-scroll-container">
+                <div class="stat-card" style="background:var(--primary-light); border-color:var(--primary);">
+                  <span class="stat-label" style="color:var(--primary);">SELECTED LOCATION</span>
+                  <span class="stat-val" style="font-size:0.95rem;">Centaurus Mall P1, Islamabad</span>
+                </div>
+
+                <div class="app-input-group">
+                  <span class="app-input-label">Date Selection</span>
+                  <div class="app-input-wrapper">
+                    <span class="material-icons-round app-input-icon">calendar_month</span>
+                    <span style="font-size:0.9rem; font-weight:500;">Today (Oct 24, 2023)</span>
+                  </div>
+                </div>
+
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.75rem;">
+                  <div class="app-input-group">
+                    <span class="app-input-label">Start Time</span>
+                    <div class="app-input-wrapper">
+                      <select class="app-input" id="durationStartTime" onchange="calculatePrice()">
+                        <option value="10:00">10:00 AM</option>
+                        <option value="11:00">11:00 AM</option>
+                        <option value="12:00">12:00 PM</option>
+                        <option value="13:00">01:00 PM</option>
+                        <option value="14:00" selected>02:00 PM</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="app-input-group">
+                    <span class="app-input-label">End Time</span>
+                    <div class="app-input-wrapper">
+                      <select class="app-input" id="durationEndTime" onchange="calculatePrice()">
+                        <option value="12:00">12:00 PM</option>
+                        <option value="14:00">02:00 PM</option>
+                        <option value="15:00">03:00 PM</option>
+                        <option value="16:00" selected>04:00 PM</option>
+                        <option value="18:00">06:00 PM</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="app-card flex-between">
+                  <div>
+                    <span class="app-input-label">ESTIMATED PRICE</span>
+                    <h3 class="font-bold text-primary" id="estimatedPriceText">PKR 200</h3>
+                  </div>
+                  <span class="text-xs text-muted" id="durationHoursText">2.0 Hours (@ PKR 100/hr)</span>
+                </div>
+
+                <button class="btn-primary" onclick="navigateTo('zone_selection')" style="margin-top:auto;">Select Zone</button>
+              </div>
+            </div>
+
+            <!-- 14. Zone Selection -->
+            <div class="screen" id="scr_zone_selection">
+              <div class="app-header">
+                <button class="app-header-btn" onclick="navigateTo('booking_duration')">
+                  <span class="material-icons-round">arrow_back</span>
+                </button>
+                <span class="app-header-title">Select Zone</span>
+                <div style="width:32px;"></div>
+              </div>
+              <div class="screen-scroll-container">
+                <p class="text-sm text-muted">Choose your preferred parking area in Centaurus Mall P1.</p>
+                
+                <div class="zone-list">
+                  <div class="zone-card selected" onclick="selectZone('Civilian A', this)">
+                    <div class="zone-info">
+                      <span class="zone-name">Civilian A</span>
+                      <span class="zone-desc">Standard slots (Level B1)</span>
+                    </div>
+                    <div class="zone-stat">
+                      <span class="zone-spots">24 Spots</span>
+                      <div class="zone-pct">45% Full</div>
+                    </div>
+                  </div>
+                  <div class="zone-card" onclick="selectZone('EV Zone', this)">
+                    <div class="zone-info">
+                      <span class="zone-name flex-between" style="gap:0.25rem;">⚡ EV Zone</span>
+                      <span class="zone-desc">With Type-2 Charging Points (Level B1)</span>
+                    </div>
+                    <div class="zone-stat">
+                      <span class="zone-spots text-green">8 Spots</span>
+                      <div class="zone-pct text-green">Available</div>
+                    </div>
+                  </div>
+                  <div class="zone-card" onclick="selectZone('VIP Gated', this)">
+                    <div class="zone-info">
+                      <span class="zone-name">⭐ VIP Gated</span>
+                      <span class="zone-desc">RFID access, close to elevators (Level B1)</span>
+                    </div>
+                    <div class="zone-stat">
+                      <span class="zone-spots">12 Spots</span>
+                      <div class="zone-pct">RFID Only</div>
+                    </div>
+                  </div>
+                </div>
+
+                <button class="btn-primary" onclick="loadSlotGrid()" style="margin-top:auto;">Next: Select Slot</button>
+              </div>
+            </div>
+
+            <!-- 15. Slot Selection -->
+            <div class="screen" id="scr_slot_selection">
+              <div class="app-header">
+                <button class="app-header-btn" onclick="navigateTo('zone_selection')">
+                  <span class="material-icons-round">arrow_back</span>
+                </button>
+                <span class="app-header-title" id="slotHeaderTitle">Select Slot</span>
+                <div style="width:32px;"></div>
+              </div>
+              <div class="screen-scroll-container">
+                <div class="flex-between">
+                  <span class="text-xs text-muted" id="slotSelectedZoneName">Zone: Civilian A</span>
+                  <div style="display:flex; gap:0.5rem; align-items:center;">
+                    <span class="onboard-dot" style="background:var(--primary); width:10px; height:10px;"></span>
+                    <span class="text-xs text-muted">Selected</span>
+                  </div>
+                </div>
+
+                <!-- Slot Grid -->
+                <div class="slot-grid-container" id="slotGrid">
+                  <!-- Populated by JS -->
+                </div>
+
+                <div class="app-card flex-between" style="padding:0.75rem;">
+                  <div>
+                    <span class="app-input-label">Selected Slot</span>
+                    <h4 class="font-bold" id="selectedSlotText">None</h4>
+                  </div>
+                  <button class="btn-primary" onclick="confirmSlotBooking()" id="confirmSlotBtn" disabled style="width:auto; padding:0.5rem 1.25rem; font-size:0.8rem;">Confirm</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 16. Booking Summary -->
+            <div class="screen" id="scr_booking_summary">
+              <div class="app-header">
+                <button class="app-header-btn" onclick="navigateTo('slot_selection')">
+                  <span class="material-icons-round">arrow_back</span>
+                </button>
+                <span class="app-header-title">Booking Summary</span>
+                <div style="width:32px;"></div>
+              </div>
+              <div class="screen-scroll-container">
+                <div class="app-card" style="display:flex; flex-direction:column; gap:0.75rem;">
+                  <span class="app-input-label">Active Selection</span>
+                  <h3 class="font-bold" style="font-size:1.15rem;">Centaurus Mall P1</h3>
+                  
+                  <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.5rem; margin-top:0.25rem;">
+                    <div>
+                      <span class="text-xs text-muted">Zone</span>
+                      <p class="font-bold text-sm" id="summaryZone">Civilian A</p>
+                    </div>
+                    <div>
+                      <span class="text-xs text-muted">Parking Slot</span>
+                      <p class="font-bold text-sm text-primary" id="summarySlot">Slot A-24</p>
+                    </div>
+                    <div>
+                      <span class="text-xs text-muted">Date & Time</span>
+                      <p class="font-bold text-xs" id="summaryTime">Today, 14:00 - 16:00</p>
+                    </div>
+                    <div>
+                      <span class="text-xs text-muted">Vehicle Selected</span>
+                      <p class="font-bold text-xs" id="summaryVehicle">Toyota Corolla (LEA-1234)</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="app-card flex-between">
+                  <span class="text-sm font-bold">Total Bill</span>
+                  <h3 class="font-bold text-primary" id="summaryTotalBill">PKR 200</h3>
+                </div>
+
+                <button class="btn-primary" onclick="navigateTo('payment_method')" style="margin-top:auto;">Proceed to Payment</button>
+              </div>
+            </div>
+
+            <!-- 17. Payment Method -->
+            <div class="screen" id="scr_payment_method">
+              <div class="app-header">
+                <button class="app-header-btn" onclick="navigateTo('booking_summary')">
+                  <span class="material-icons-round">arrow_back</span>
+                </button>
+                <span class="app-header-title">Payment Method</span>
+                <div style="width:32px;"></div>
+              </div>
+              <div class="screen-scroll-container">
+                <div class="text-center" style="margin-bottom:0.5rem;">
+                  <span class="app-input-label">TOTAL AMOUNT TO PAY</span>
+                  <h2 class="font-bold text-primary" style="font-size:1.8rem;" id="paymentAmountText">PKR 200</h2>
+                  <p class="text-xs text-muted">Valid for 15:00 mins</p>
+                </div>
+
+                <div class="sim-group">
+                  <span class="sim-group-title">Select Wallet / Method</span>
+                  
+                  <div class="payment-method-card selected" onclick="selectPaymentMethod('jazzcash', this)">
+                    <div class="payment-logo-label">
+                      <span class="payment-logo jc">JazzCash</span>
+                      <div>
+                        <p class="text-sm font-bold">JazzCash Wallet</p>
+                        <p class="text-xs text-muted">Instant mobile wallet</p>
+                      </div>
+                    </div>
+                    <span class="material-icons-round text-primary">radio_button_checked</span>
+                  </div>
+
+                  <div class="payment-method-card" onclick="selectPaymentMethod('easypaisa', this)">
+                    <div class="payment-logo-label">
+                      <span class="payment-logo ep">Easypaisa</span>
+                      <div>
+                        <p class="text-sm font-bold">Easypaisa Wallet</p>
+                        <p class="text-xs text-muted">Pay via mobile number</p>
+                      </div>
+                    </div>
+                    <span class="material-icons-round text-muted">radio_button_unchecked</span>
+                  </div>
+
+                  <div class="payment-method-card" onclick="selectPaymentMethod('raast', this)">
+                    <div class="payment-logo-label">
+                      <span class="payment-logo ra">Raast QR</span>
+                      <div>
+                        <p class="text-sm font-bold">State Bank Raast</p>
+                        <p class="text-xs text-muted">Direct bank instant transfer</p>
+                      </div>
+                    </div>
+                    <span class="material-icons-round text-muted">radio_button_unchecked</span>
+                  </div>
+                </div>
+
+                <button class="btn-primary" onclick="processPayment()" style="margin-top:auto;">Pay & Confirm Booking</button>
+              </div>
+            </div>
+
+            <!-- 18. Payment Success -->
+            <div class="screen" id="scr_payment_success">
+              <div class="screen-scroll-container" style="justify-content:center; text-align:center;">
+                <span class="material-icons-round text-green" style="font-size:5rem; margin-bottom:1.5rem; filter: drop-shadow(0 4px 10px rgba(46,125,50,0.3));">check_circle</span>
+                <h3 class="onboard-title">Payment Successful!</h3>
+                <p class="text-sm text-muted" style="margin-bottom:1.5rem;">Your booking at Centaurus Mall P1 is confirmed.</p>
+
+                <div class="app-card" style="text-align:left; display:flex; flex-direction:column; gap:0.5rem; margin-bottom:1.5rem;">
+                  <span class="app-input-label">BOOKING DETAILS</span>
+                  <div class="flex-between text-xs">
+                    <span>Parking Slot:</span>
+                    <span class="font-bold text-primary" id="successSlotText">Slot A-24</span>
+                  </div>
+                  <div class="flex-between text-xs">
+                    <span>Time Duration:</span>
+                    <span class="font-bold" id="successDurationText">14:00 - 16:00</span>
+                  </div>
+                  <div class="flex-between text-xs">
+                    <span>Total Paid:</span>
+                    <span class="font-bold text-green" id="successAmountText">PKR 200</span>
+                  </div>
+                </div>
+
+                <button class="btn-primary" onclick="navigateTo('qr_pass')">View Entry Pass</button>
+              </div>
+            </div>
+
+            <!-- 19. QR Entry Pass -->
+            <div class="screen" id="scr_qr_pass">
+              <div class="app-header">
+                <button class="app-header-btn" onclick="navigateTo('home_map')">
+                  <span class="material-icons-round">home</span>
+                </button>
+                <span class="app-header-title">QR Entry Pass</span>
+                <div style="width:32px;"></div>
+              </div>
+              <div class="screen-scroll-container" style="align-items:center;">
+                <span class="header-meta text-xs" style="background:var(--primary-light); color:var(--primary); font-weight:700;">BOOKING ID: #SP-98234</span>
+                
+                <!-- Simulated QR Code -->
+                <div class="app-card text-center" style="background:#fff; width:200px; height:200px; display:flex; align-items:center; justify-content:center; padding:1.5rem; margin:1rem 0;">
+                  <div style="display:grid; grid-template-columns:repeat(10, 1fr); gap:2px; width:100%; height:100%;">
+                    <!-- generate pixel pattern -->
+                    <script>
+                      for (let i = 0; i < 100; i++) {
+                        const isBlack = Math.random() > 0.45 || (i < 20 && i % 3 === 0) || (i > 80 && i % 2 === 0);
+                        document.write(`<div style="background: ${isBlack ? '#0b1c30' : '#ffffff'}; border-radius: 1px;"></div>`);
+                      }
+                    </script>
+                  </div>
+                </div>
+
+                <p class="text-xs text-muted text-center" style="line-height:1.4;">
+                  Scan this code at the entry gate barrier to open the gate automatically.
+                </p>
+
+                <div class="app-card" style="width:100%; text-align:left; display:flex; flex-direction:column; gap:0.4rem; margin-top:1rem;">
+                  <div class="flex-between text-xs">
+                    <span>Parking Lot:</span>
+                    <span class="font-bold">Centaurus Mall P1</span>
+                  </div>
+                  <div class="flex-between text-xs">
+                    <span>Designated Slot:</span>
+                    <span class="font-bold text-primary" id="qrPassSlot">Slot A-24</span>
+                  </div>
+                </div>
+
+                <div style="margin-top:auto; width:100%;">
+                  <button class="btn-primary" onclick="simulateGateTrigger()" style="background:var(--accent-green);">
+                    <span class="material-icons-round">toll</span>
+                    Simulate Gate Scanner
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 20. Gate Entry Confirmation -->
+            <div class="screen" id="scr_gate_entry">
+              <div class="screen-scroll-container" style="justify-content:center; text-align:center;">
+                <span class="material-icons-round text-green" style="font-size:5rem; margin-bottom:1.5rem; animation: bounce 2s infinite;">toll</span>
+                <h3 class="onboard-title">Gate Opened Successfully</h3>
+                <p class="text-sm text-muted" style="margin-bottom:1.5rem;">Welcome to SmartPark, Ahmed Khan.<br>Your session has started.</p>
+
+                <div class="app-card" style="text-align:left; display:flex; flex-direction:column; gap:0.5rem; margin-bottom:1.5rem;">
+                  <div class="flex-between text-xs">
+                    <span>ENTRY TIME:</span>
+                    <span class="font-bold">14:05 PM</span>
+                  </div>
+                  <div class="flex-between text-xs">
+                    <span>DESIGNATED SLOT:</span>
+                    <span class="font-bold text-primary" id="gateEntrySlot">Slot A-24</span>
+                  </div>
+                  <div class="flex-between text-xs">
+                    <span>ASSIGNED ZONE:</span>
+                    <span class="font-bold">Civilian A</span>
+                  </div>
+                </div>
+
+                <button class="btn-primary" onclick="startIndoorRouting()">Open Indoor Map</button>
+              </div>
+            </div>
+
+            <!-- 21. Route to Slot (Indoor Navigation) -->
+            <div class="screen" id="scr_route_to_slot">
+              <div class="app-header">
+                <button class="app-header-btn" onclick="navigateTo('active_timer')">
+                  <span class="material-icons-round">close</span>
+                </button>
+                <span class="app-header-title">Route to Slot A-24</span>
+                <div style="width:32px;"></div>
+              </div>
+              
+              <!-- Indoor Map Simulation -->
+              <div style="flex:1.2; position:relative; overflow:hidden; background:#071220;">
+                <div class="map-grid-overlay" style="background-size:20px 20px;"></div>
+                
+                <!-- Indoor layout schematic -->
+                <div style="position:absolute; top:20px; left:20px; width:30px; height:80px; border:1px solid rgba(255,255,255,0.05); background:rgba(255,255,255,0.02); display:flex; align-items:center; justify-content:center; font-size:0.5rem; color:var(--text-muted);">A1-A8</div>
+                <div style="position:absolute; top:120px; left:20px; width:30px; height:80px; border:1px solid rgba(255,255,255,0.05); background:rgba(255,255,255,0.02); display:flex; align-items:center; justify-content:center; font-size:0.5rem; color:var(--text-muted);">A9-A16</div>
+                
+                <!-- Slot Target -->
+                <div style="position:absolute; top:140px; right:40px; border:2px solid var(--primary); background:var(--primary-light); padding:0.25rem 0.5rem; border-radius:4px; font-weight:bold; font-size:0.6rem; animation: pulsePin 1.5s infinite;">A-24 Target</div>
+
+                <!-- Path SVG -->
+                <svg class="route-svg">
+                  <!-- Draw a line from bottom center (entrance) to the target slot -->
+                  <path d="M 175 300 L 175 150 L 280 150" class="route-path" id="routePath" />
+                </svg>
+
+                <div class="map-pin" style="top: 280px; left: 160px;" id="carIndicator">
+                  <span class="material-icons-round text-primary" style="font-size:1.8rem; filter:drop-shadow(0 0 5px var(--primary));">navigation</span>
+                </div>
+              </div>
+
+              <div class="app-card" style="margin:1rem; display:flex; flex-direction:column; gap:0.5rem;">
+                <div class="flex-between">
+                  <span class="text-xs text-muted" id="routeProgressText">Routing...</span>
+                  <span class="text-green font-bold text-xs">Live tracking active</span>
+                </div>
+                <h4 class="font-bold text-sm" id="routeInstruction">Turn right in 10 meters to Slot A-24</h4>
+                <div style="height:4px; width:100%; background:rgba(255,255,255,0.05); border-radius:2px; overflow:hidden;">
+                  <div style="height:100%; width:20%; background:var(--primary); transition: width 0.3s;" id="routeProgressBar"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 22. Active Parking Timer -->
+            <div class="screen" id="scr_active_timer">
+              <div class="app-header">
+                <span class="app-header-title">Active Parking Session</span>
+              </div>
+              <div class="screen-scroll-container">
+                <div class="timer-circle-container">
+                  <div class="timer-circle" id="timerSpinner">
+                    <div class="timer-circle-inner">
+                      <span class="timer-val" id="activeTimerText">01:59:59</span>
+                      <span class="timer-label">Time Remaining</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="app-card" style="display:flex; flex-direction:column; gap:0.4rem;">
+                  <div class="flex-between text-xs">
+                    <span>Location:</span>
+                    <span class="font-bold">Centaurus Mall P1</span>
+                  </div>
+                  <div class="flex-between text-xs">
+                    <span>Assigned Slot:</span>
+                    <span class="font-bold text-primary" id="timerSlotText">Slot A-24</span>
+                  </div>
+                  <div class="flex-between text-xs">
+                    <span>Cost (Est.):</span>
+                    <span class="font-bold text-orange">RS. 150</span>
+                  </div>
+                </div>
+
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.5rem; margin-top:auto;">
+                  <button class="btn-secondary" onclick="navigateTo('route_to_slot')">
+                    <span class="material-icons-round">explore</span>
+                    Find Slot
+                  </button>
+                  <button class="btn-primary" onclick="alert('Time extended successfully!')">
+                    Extend Time
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 23. Wallet Tab -->
+            <div class="screen" id="scr_wallet">
+              <div class="app-header">
+                <span class="app-header-title">SmartPark Wallet</span>
+              </div>
+              <div class="screen-scroll-container">
+                <div class="app-card" style="background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%); display:flex; flex-direction:column; gap:0.75rem; border:none; box-shadow:0 8px 20px var(--primary-glow);">
+                  <span class="app-input-label" style="color:rgba(255,255,255,0.7);">TOTAL BALANCE</span>
+                  <h2 class="font-bold" style="font-size:2rem; color:#fff;" id="walletBalanceText">PKR 1,250</h2>
+                  <span class="text-xs" style="color:rgba(255,255,255,0.8);">Ahmad Khan • Premium Member</span>
+                </div>
+
+                <div class="sim-group">
+                  <span class="sim-group-title">Saved Payment Methods</span>
+                  <div class="zone-card" style="padding:0.75rem;">
+                    <div class="flex-between" style="width:100%;">
+                      <span class="font-bold text-sm text-green">Easypaisa</span>
+                      <span class="text-xs text-muted">0300****567 (Default)</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="sim-group">
+                  <span class="sim-group-title">Recent Activity</span>
+                  <div class="zone-list">
+                    <div class="zone-card" style="padding:0.75rem;">
+                      <div class="flex-between" style="width:100%;">
+                        <div>
+                          <p class="font-bold text-xs">Centaurus Mall P1</p>
+                          <p class="text-xs text-muted">Slot A-24 • Oct 24</p>
+                        </div>
+                        <span class="text-xs text-orange font-bold">- PKR 200</span>
+                      </div>
+                    </div>
+                    <div class="zone-card" style="padding:0.75rem;">
+                      <div class="flex-between" style="width:100%;">
+                        <div>
+                          <p class="font-bold text-xs">Wallet Top-up</p>
+                          <p class="text-xs text-muted">Via Easypaisa • Oct 22</p>
+                        </div>
+                        <span class="text-xs text-green font-bold">+ PKR 500</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 24. Bookings History Tab -->
+            <div class="screen" id="scr_bookings_history">
+              <div class="app-header">
+                <span class="app-header-title">My Bookings</span>
+              </div>
+              <div class="screen-scroll-container">
+                <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:0.25rem;">
+                  <button class="btn-secondary active" style="font-size:0.75rem; padding:0.5rem;" onclick="filterBookings('upcoming')">Upcoming</button>
+                  <button class="btn-secondary" style="font-size:0.75rem; padding:0.5rem;" onclick="filterBookings('completed')">Completed</button>
+                  <button class="btn-secondary" style="font-size:0.75rem; padding:0.5rem;" onclick="filterBookings('cancelled')">Cancelled</button>
+                </div>
+
+                <div class="zone-list" id="bookingsHistoryList">
+                  <!-- Generated dynamically -->
+                </div>
+              </div>
+            </div>
+
+            <!-- 25. Profile Tab -->
+            <div class="screen" id="scr_profile">
+              <div class="app-header">
+                <span class="app-header-title">My Profile</span>
+              </div>
+              <div class="screen-scroll-container">
+                <div class="text-center" style="margin:1rem 0;">
+                  <div style="width:72px; height:72px; border-radius:50%; background:var(--primary); display:flex; align-items:center; justify-content:center; margin:0 auto; font-family:'Outfit',sans-serif; font-size:2rem; font-weight:800; border:3px solid var(--border-glass);">AK</div>
+                  <h3 class="font-bold" style="margin-top:0.75rem; font-size:1.15rem;">Ahmad Khan</h3>
+                  <span class="header-meta text-xs" style="margin:0.25rem auto 0 auto; width:fit-content; background:linear-gradient(135deg, var(--vip-gold) 0%, #d97706 100%); color:#fff; font-weight:700; border:none;" id="profileVipBadge">Premium Member</span>
+                </div>
+
+                <div class="app-card" style="display:flex; flex-direction:column; gap:0.5rem;">
+                  <div class="flex-between text-xs">
+                    <span class="text-muted">Phone Number:</span>
+                    <span class="font-bold">+92 300 1234567</span>
+                  </div>
+                  <div class="flex-between text-xs">
+                    <span class="text-muted">Total Reserved Parks:</span>
+                    <span class="font-bold">14 Sessions</span>
+                  </div>
+                  <div class="flex-between text-xs">
+                    <span class="text-muted">Active Vehicle:</span>
+                    <span class="font-bold text-primary">Toyota Corolla (LEA-1234)</span>
+                  </div>
+                </div>
+
+                <div class="zone-list">
+                  <div class="zone-card" style="padding:0.75rem;" onclick="navigateTo('manage_vehicles')">
+                    <div class="flex-between" style="width:100%;">
+                      <span class="text-sm font-bold">🚗 Manage Fleet</span>
+                      <span class="material-icons-round text-muted">chevron_right</span>
+                    </div>
+                  </div>
+                  <div class="zone-card" style="padding:0.75rem;" onclick="alert('Support Center Opened')">
+                    <div class="flex-between" style="width:100%;">
+                      <span class="text-sm font-bold">🎧 Help & Support</span>
+                      <span class="material-icons-round text-muted">chevron_right</span>
+                    </div>
+                  </div>
+                </div>
+
+                <button class="btn-secondary" onclick="navigateTo('login')" style="border-color:#ef4444; color:#ef4444;">
+                  <span class="material-icons-round">logout</span>
+                  Log Out
+                </button>
+              </div>
+            </div>
+
+            <!-- 26. Manage Vehicles List -->
+            <div class="screen" id="scr_manage_vehicles">
+              <div class="app-header">
+                <button class="app-header-btn" onclick="navigateTo('profile')">
+                  <span class="material-icons-round">arrow_back</span>
+                </button>
+                <span class="app-header-title">Manage Fleet</span>
+                <button class="app-header-btn" onclick="navigateTo('add_vehicle')">
+                  <span class="material-icons-round">add</span>
+                </button>
+              </div>
+              <div class="screen-scroll-container">
+                <p class="text-xs text-muted">Switch between your primary vehicles easily for quick bookings.</p>
+                
+                <div class="zone-list" id="vehicleListContainer">
+                  <!-- Generated dynamically -->
+                </div>
+
+                <p class="text-xs text-muted text-center" style="margin-top:auto; line-height:1.4;">
+                  The default vehicle is automatically selected when you start a new parking session.
+                </p>
+              </div>
+            </div>
+
+            <!-- 27. Add Vehicle Form -->
+            <div class="screen" id="scr_add_vehicle">
+              <div class="app-header">
+                <button class="app-header-btn" onclick="navigateTo('manage_vehicles')">
+                  <span class="material-icons-round">arrow_back</span>
+                </button>
+                <span class="app-header-title">Add Vehicle</span>
+                <div style="width:32px;"></div>
+              </div>
+              <div class="screen-scroll-container">
+                <div class="app-input-group">
+                  <span class="app-input-label">Vehicle Name</span>
+                  <div class="app-input-wrapper">
+                    <input type="text" class="app-input" id="newVehName" placeholder="e.g. Civic / City">
+                  </div>
+                </div>
+
+                <div class="app-input-group">
+                  <span class="app-input-label">License Plate Number</span>
+                  <div class="app-input-wrapper">
+                    <input type="text" class="app-input" id="newVehPlate" placeholder="e.g. LEA-1234">
+                  </div>
+                </div>
+
+                <button class="btn-primary" onclick="handleAddVehicleSubmit()" style="margin-top:1.5rem;">Save Vehicle</button>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Bottom Navigation Bar inside Phone -->
+          <div class="app-bottom-nav" id="appBottomNav" style="display:none;">
+            <button class="app-nav-item active" onclick="handleNavTab('home_map', this)">
+              <span class="material-icons-round">map</span>
+              <span>Home</span>
+            </button>
+            <button class="app-nav-item" onclick="handleNavTab('bookings_history', this)">
+              <span class="material-icons-round">schedule</span>
+              <span>Bookings</span>
+            </button>
+            <button class="app-nav-item" onclick="handleNavTab('wallet', this)">
+              <span class="material-icons-round">account_balance_wallet</span>
+              <span>Wallet</span>
+            </button>
+            <button class="app-nav-item" onclick="handleNavTab('profile', this)">
+              <span class="material-icons-round">person</span>
+              <span>Profile</span>
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Panel: State inspector & Tech Overview -->
+    <section class="panel">
+      <h2 class="panel-title">
+        <span class="material-icons-round">display_settings</span>
+        State Inspector
+      </h2>
+
+      <!-- State Board -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-label">Active Screen</span>
+          <span class="stat-val text-primary" id="stateActiveScreen" style="font-size:0.9rem;">Splash</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Wallet Balance</span>
+          <span class="stat-val text-green" id="stateWallet">PKR 1,250</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Default Vehicle</span>
+          <span class="stat-val" id="stateVehicle" style="font-size:0.8rem;">LEA-1234</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Selected Slot</span>
+          <span class="stat-val" id="stateSlot" style="font-size:0.9rem;">None</span>
+        </div>
+      </div>
+
+      <!-- Technical System Architecture -->
+      <div style="margin-top:0.5rem; flex:1; display:flex; flex-direction:column; gap:0.75rem;">
+        <span class="sim-group-title">System Architecture</span>
+        <div class="tech-diagram">
+          <div class="tech-node active" id="arch_iot">
+            <div class="tech-node-title">
+              <span class="material-icons-round" style="font-size:1rem;">sensors</span>
+              IoT Edge Layer
+            </div>
+            <div class="tech-node-desc">Ultrasonic sensors & entry camera barriers reporting live occupancy to gateway nodes.</div>
+          </div>
+          <div class="tech-connector active" id="conn_iot_cloud"></div>
+          <div class="tech-node" id="arch_cloud">
+            <div class="tech-node-title">
+              <span class="material-icons-round" style="font-size:1rem;">cloud</span>
+              Cloud Backend
+            </div>
+            <div class="tech-node-desc">Processing occupancy changes, billing calculations, and managing database states.</div>
+          </div>
+          <div class="tech-connector" id="conn_cloud_ai"></div>
+          <div class="tech-node" id="arch_ai">
+            <div class="tech-node-title">
+              <span class="material-icons-round" style="font-size:1rem;">psychology</span>
+              AI Engine
+            </div>
+            <div class="tech-node-desc">Predicts parking demand, recommends optimal zones based on proximity rules, and triggers pricing shifts.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Load JavaScript Code -->
+  <script src="app.js"></script>
+</body>
+</html>
