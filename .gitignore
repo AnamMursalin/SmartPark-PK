@@ -36,7 +36,25 @@ yarn-error.*
 # typescript
 *.tsbuildinfo
 
-example
+# Expo reset-project leftovers (anchored to repo root so it doesn't match the
+# com/example/ Kotlin package path)
+/example
+/app-example
+
+# Figma frame exports (design reference, not source)
+/SmartParking/
+/SmartParking.zip
+**/.design-ref/
+
+# Build deliverables / generated artifacts (don't version binaries)
+/delivery/
+*.apk
+*.aab
+
+# Android (in addition to android-app/.gitignore)
+**/build/
+**/.gradle/
+local.properties
 
 # generated native folders
 /ios

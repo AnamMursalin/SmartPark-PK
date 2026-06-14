@@ -2,6 +2,7 @@ plugins {
   alias(libs.plugins.android.application)
   alias(libs.plugins.compose.compiler)
   alias(libs.plugins.kotlin.serialization)
+  alias(libs.plugins.google.services)
 }
 
 android {
@@ -81,4 +82,13 @@ dependencies {
   // Navigation
   implementation("androidx.navigation:navigation-compose:2.8.5")
   implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.6.3")
+
+  // Firebase (backend: Anonymous Auth + Cloud Firestore)
+  implementation(platform(libs.firebase.bom))
+  implementation(libs.firebase.auth)
+  implementation(libs.firebase.firestore)
+  implementation(libs.kotlinx.coroutines.play.services)
+
+  // Free maps (OpenStreetMap — no API key / billing)
+  implementation(libs.osmdroid.android)
 }
